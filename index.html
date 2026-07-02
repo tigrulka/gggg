@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            margin-left: 10px;
+        }
+        #email,#password{
+            margin: 10px;
+            padding: 10px 50px 10px 10px;
+        }
+        #submit{
+            margin: 10px;
+            padding: 5px;
+        }
+        #email_error,#password_error{
+            color: red;
+        }
+        #loginSuccess{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Вход</h1>
+    <form action="" id="logining">
+        <input type="email" id="email" placeholder="email" >
+        <div id="email_error"></div>
+        <input type="text" id="password" placeholder="пароль" required>
+        <div id="password_error"></div>
+        <input id="submit" type="submit">
+        <div class="success" id="loginSuccess"></div>
+    </form>
+    <a href="reg.html">Нет акаунта зарегистрироваться</a>
+    <script>
+        document.getElementById("logining").addEventListener("submit", function(e){
+            e.preventDefault();
+            document.getElementById("email_error").textContent = '';
+            document.getElementById("password_error").textContent = '';
+            document.getElementById("loginSuccess").textContent = '';
+
+            let valid = true;
+            
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            if(!email){
+                document.getElementById("email_error").textContent = 'введите емаил';
+                valid = false;
+            }
+            
+            if(password.length < 6){
+                document.getElementById("password_error").textContent = 'введите пароль от 6 символов';
+                valid = false;
+            }
+            if(valid){
+                document.getElementById("loginSuccess").textContent = 'ура';
+            }
+        })
+    </script>
+</body>
+</html>
